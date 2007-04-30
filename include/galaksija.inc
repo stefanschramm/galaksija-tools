@@ -26,6 +26,9 @@ g_y_str:	equ	0x2a80		; BASIC string Y$ (16 bytes)
 
 ; Two-byte values are little-endian.
 
+g_rnd_seed:	equ	0x2aa7		; seed for the pseudo-random generator
+					; (3 bytes)
+
 g_horiz_pos:	equ	0x2ba8		; horizontal position of display
 					; default 11 (1 byte)
 
