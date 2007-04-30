@@ -1,8 +1,11 @@
 SNDFILE_CFLAGS = $(shell pkg-config --cflags sndfile)
 SNDFILE_LIBS = $(shell pkg-config --libs sndfile)
 
-CFLAGS = -O2 -Wall $(SNDFILE_CFLAGS)
-LDFLAGS = $(SNDFILE_LIBS)
+NETPBM_CFLAGS =
+NETPBM_LIBS = -lnetpbm
+
+CFLAGS = -g -O2 -Wall $(SNDFILE_CFLAGS) $(NETPBM_CFLAGS)
+LDFLAGS = $(SNDFILE_LIBS) $(NETPBM_LIBS)
 
 PREFIX ?= /usr/local
 
@@ -12,7 +15,9 @@ GTP2WAV_OBJS = gtp2wav.o endian.o gtp.o loader.o modulation.o
 BIN2GTP_OBJS = bin2gtp.o endian.o
 PGM2SCR_OBJS = pgm2scr.o
 
-all: gtp2wav bin2gtp pgm2scr
+BINS = gtp2wav bin2gtp pgm2scr
+
+all: $(BINS)
 
 %.o: %.c
 	gcc -c -o $@ $(CFLAGS) $<
@@ -32,6 +37,8 @@ clean:
 	rm -f gtp2wav
 	rm -f bin2gtp
 
-install: gtp2wav bin2gtp
+install: $(BINS)
 	install -d $(BINDIR)
 	install $^ $(BINDIR)
+
+.PHONY: clean all install

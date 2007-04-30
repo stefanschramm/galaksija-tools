@@ -11,58 +11,94 @@
 
 #include <fcntl.h>
 
-char *a_outputfile=NULL;
+#include <pgm.h>
+
 int a_asm=0;
 
 int f_height, f_width;
+gray f_maxval;
+gray **f_image;
 
 void print_syntax()
 {
 	printf("PGM2SCR, Convert a portable graymap to Galaksija framebuffer\n");
 	printf("Copyright (c) 2007 Tomaz Solc\n\n");
-	printf("SYNTAX: pgm2scr [ options ] -o out-file.scr in-file.pgm\n\n");
-	printf("Available options:	"
+	printf("SYNTAX: pgm2scr [ options ] in-file.pgm\n\n");
+	printf("Available options:	-a	Output assembler directives"
 	       "\n"
 	       "Bug reports to tomaz.solc@tablix.org\n"
 	       );
 	exit(0);
 }
 
-int read_pgm(char *infile)
+int convert_char(int x, int y)
 {
-	FILE *f;
-	int r;
+	int n,m;
 
-	f=fopen(infile, "r");
-	if(f==NULL) {
-		perror("pgm2scr");
-		return -1;
+	int result=0;
+	int mask=1;
+
+	for(m=0;m<3;m++) {
+		for(n=0;n<2;n++) {
+			if(f_image[y+m][x+n]!=0){
+				/* belo */
+				result=result|mask;	
+			}
+			mask=mask<<1;
+		}
 	}
 
-	while(fscanf(f, "%d %d", &f_width, &f_height)!=2);
+	result=result|0xc0;
 
-	fscanf(f, "%d", &r);
+	return result;
+}
 
-	printf("%d %d", f_width, f_height);
+void convert_bin()
+{
+	int x,y;
+	int xs,ys;
 
-	fclose(f);
-		
-	return 0;
+	xs=f_width/2;
+	ys=f_height/3;
+	for(y=0;y<ys;y++) {
+		for(x=0;x<xs;x++) {
+			printf("%c", convert_char(x*2,y*3));
+		}
+	}
+}
+
+void convert_asm()
+{
+	int x,y;
+	int xs,ys;
+	int n;
+
+	xs=f_width/2;
+	ys=f_height/3;
+	n=0;
+	for(y=0;y<ys;y++) {
+		printf("; line %d\n", y);
+		for(x=0;x<xs;x++) {
+			printf("db 0x%x\n", convert_char(x*2,y*3));
+			n++;
+		}
+	}
+
+	printf("; %d bytes\n", n);
 }
 
 int main(int argc, char **argv)
 {
 	int c;
 
-	int fd,n,r;
-	struct gtp_block *blk;
+	FILE *f;
 
-        while ((c=getopt(argc, argv, "ho:"))!=-1) {
+        while ((c=getopt(argc, argv, "aho:"))!=-1) {
                 switch (c) {
                         case 'h': print_syntax();
 				  return 0;
 				  break;
-			case 'o': a_outputfile=strdup(optarg);
+			case 'a': a_asm=1;
 				  break;
                 }
         }
@@ -72,12 +108,43 @@ int main(int argc, char **argv)
 		return 1;
         }
 
-	if(a_outputfile==NULL) {
-                printf("Missing output file name. Try -h for help\n");
+	f=fopen(argv[optind],"r");
+
+	if(f==NULL) {
+		perror("pgm2scr");
 		return 1;
 	}
 
-	read_pgm(argv[optind]);
+	f_image=pgm_readpgm(f, &f_width, &f_height, &f_maxval);
+	if(f_image==NULL) {
+                printf("Can't read image.\n");
+		return 1;
+	}
+
+	fclose(f);
+
+	if(f_width%2!=0) {
+		fprintf(stderr, "Width not multiple of 2. Image will be "
+				"cropped.\n");
+	}
+	if(f_height%3!=0) {
+		fprintf(stderr, "Height not multiple of 3. Image will be "
+				"cropped.\n");
+	}
+	
+	if(a_asm) {
+		printf("; Made with pgm2scr\n");
+		printf("; $Id: pgm2scr.c,v 1.2 2007-04-30 12:02:02 avian Exp $\n");
+		printf("; %s (%d x %d pixels, %d x %d chars)\n", argv[optind], 
+							f_width, f_height,
+							f_width/2, f_height/3);
+		printf(";\n");
+		convert_asm();
+	} else {
+		convert_bin();
+	}
+
+	pgm_freearray(f_image, f_height);
 	
 	return 0;
 }
