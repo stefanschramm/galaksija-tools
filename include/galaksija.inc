@@ -1,0 +1,58 @@
+; *****************************************************************************
+; Memory areas
+
+g_user_mem:	equ	0x2c3a		; start of the user memory area
+					; usually BASIC program starts here
+
+g_video_mem:	equ	0x2800		; start of the video memory area
+					; (length 512 bytes)
+
+g_top_mem:	equ	0x3fff		; last address in RAM
+
+; *****************************************************************************
+; ROM functions
+
+g_rnd_f:	equ	0x0c8f		; generates a pseudo-random number
+					; end writes it to memory location
+					; pointed by IX
+
+; *****************************************************************************
+; BASIC interpreter
+
+g_y_str:	equ	0x2a80		; BASIC string Y$ (16 bytes)
+
+; *****************************************************************************
+; System variables
+
+; Two-byte values are little-endian.
+
+g_horiz_pos:	equ	0x2ba8		; horizontal position of display
+					; default 11 (1 byte)
+
+g_clock_on:	equ	0x2baf		; real-time clock enable (1 byte)
+
+					; setting the MSB bit will enable
+					; a real-time clock in BASIC 
+					; string Y$
+
+g_scroll_cnt:	equ	0x2bb0		; soft scroll counter (1 byte)
+
+g_scroll_flag:	equ	0x2bb1		; soft scroll flag (1 byte)
+
+g_basic_start:	equ	0x2c36		; address of the first byte of the
+					; BASIC program (2 bytes)
+
+g_basic_end:	equ	0x2c38		; address of the last byte of the
+					; BASIC program + 1 (2 bytes)
+
+; Layout of Galaksija BASIC program in memory
+;
+; AA AA BB BB .. BB 0D AA AA BB BB .. 0D
+; ^                                      ^ 
+; |                                      |
+; g_basic_start                          g_basic_end
+;
+; AA AA : Line number (two bytes)
+; BB BB : Line contents in ASCII
+
+
