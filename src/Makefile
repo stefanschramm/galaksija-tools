@@ -10,8 +10,9 @@ BINDIR = $(PREFIX)/bin
 
 GTP2WAV_OBJS = gtp2wav.o endian.o gtp.o loader.o modulation.o
 BIN2GTP_OBJS = bin2gtp.o endian.o
+PGM2SCR_OBJS = pgm2scr.o
 
-all: gtp2wav bin2gtp
+all: gtp2wav bin2gtp pgm2scr
 
 %.o: %.c
 	gcc -c -o $@ $(CFLAGS) $<
@@ -20,6 +21,9 @@ bin2gtp: $(BIN2GTP_OBJS)
 	gcc -o $@ $^ $(LDFLAGS)
 
 gtp2wav: $(GTP2WAV_OBJS)
+	gcc -o $@ $^ $(LDFLAGS)
+
+pgm2scr: $(PGM2SCR_OBJS)
 	gcc -o $@ $^ $(LDFLAGS)
 
 clean:
