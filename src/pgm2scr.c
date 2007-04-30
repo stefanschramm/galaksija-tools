@@ -57,25 +57,27 @@ void convert_bin()
 {
 	int x,y;
 	int xs,ys;
+	int n=0;
 
 	xs=f_width/2;
 	ys=f_height/3;
 	for(y=0;y<ys;y++) {
 		for(x=0;x<xs;x++) {
 			printf("%c", convert_char(x*2,y*3));
+			n++;
 		}
 	}
+	fprintf(stderr, "Written %d bytes\n", n);
 }
 
 void convert_asm()
 {
 	int x,y;
 	int xs,ys;
-	int n;
+	int n=0;
 
 	xs=f_width/2;
 	ys=f_height/3;
-	n=0;
 	for(y=0;y<ys;y++) {
 		printf("; line %d\n", y);
 		for(x=0;x<xs;x++) {
@@ -85,6 +87,7 @@ void convert_asm()
 	}
 
 	printf("; %d bytes\n", n);
+	fprintf(stderr, "Written %d bytes\n", n);
 }
 
 int main(int argc, char **argv)
@@ -134,7 +137,7 @@ int main(int argc, char **argv)
 	
 	if(a_asm) {
 		printf("; Made with pgm2scr\n");
-		printf("; $Id: pgm2scr.c,v 1.2 2007-04-30 12:02:02 avian Exp $\n");
+		printf("; $Id: pgm2scr.c,v 1.3 2007-04-30 17:56:39 avian Exp $\n");
 		printf("; %s (%d x %d pixels, %d x %d chars)\n", argv[optind], 
 							f_width, f_height,
 							f_width/2, f_height/3);
