@@ -1,4 +1,4 @@
-bin_PROGRAMS = bin2gtp
+bin_PROGRAMS = bin2gtp chargendump
 
 if HAS_SNDFILE
 bin_PROGRAMS += gtp2wav
@@ -24,6 +24,8 @@ gtp2wav_LDADD = @SNDFILE_LIBS@
 bin2gtp_SOURCES =	bin2gtp.c \
 			endian.c \
 			endian.h
+
+chargendump_SOURCES =	chargendump.c
 
 pgm2scr_SOURCES =	pgm2scr.c
 
