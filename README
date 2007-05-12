@@ -1,0 +1,76 @@
+
+                                
+                                GALAKSIJA TOOLS
+                                =============== 
+                                        
+                                  Tomaz Solc
+
+                             tomaz.solc@tablix.org
+
+
+
+This is a loose collection of tools for use with Galaksija home
+microcomputer:
+
+ gtp2wav     - Convert a binary Galaksija tape file to an audio file for
+               loading to a Galaksija computer through the sound card.
+
+ bin2gtp     - Encapsulate a Z80 machine code block into a Galaksija tape
+               file together with a simple BASIC loader.
+
+ pgm2scr     - Convert a bitmap to a Galaksija video framebuffer.
+
+ chargendump - Inspect and dump characters from a Galaksija character
+               generator ROM image.
+
+
+Supported platforms
+===================
+
+In theory any UNIX-like operating system. In practice, these tools have
+been tested on Debian GNU/Linux and Mac OS X
+
+
+Dependencies
+============
+
+The following libraries are needed to build all tools:
+
+ libsndfile     (for gtp2wav)
+ netpbm         (for pgm2scr)
+
+"configure" script is smart and will not attempt to build those tools that
+require libraries that have not been found on your system.
+
+
+Installation
+============
+
+ $ cd galaksija-tools-x.x.x
+
+ $ ./autogen.sh                         (only if building from CVS)
+
+ $ ./configure
+ $ make
+
+ $ make install                         (as root)
+
+
+Licence
+=======
+
+Galaksija tools, a collection of tools for the Galaksija microcomputer
+Copyright (C) 2007 Tomaz Solc
+
+This program is free software; you can redistribute it and/or modify
+it under the terms of the GNU General Public License version 2 as
+published by the Free Software Foundation.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along
+with this program; if not, write to the Free Software Foundation, Inc.,
+51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.

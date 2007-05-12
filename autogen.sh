@@ -1,6 +1,6 @@
 #! /bin/sh
 #
-# $Id: autogen.sh,v 1.1 2007-05-12 18:43:24 avian Exp $
+# $Id: autogen.sh,v 1.2 2007-05-12 23:49:19 avian Exp $
 #
 # Run the various GNU autotools to bootstrap the build
 # system.  Should only need to be done once.
@@ -9,21 +9,21 @@
 CONFIG_SHELL=/bin/sh
 export CONFIG_SHELL
 
-echo "Running aclocal..."
+echo -n "Running aclocal... "
 aclocal $ACLOCAL_FLAGS || exit 1
-echo "Done with aclocal"
+echo "done"
 
-echo "Running autoheader..."
+echo -n "Running autoheader... "
 autoheader || exit 1
-echo "Done with autoheader"
+echo "done"
 
-echo "Running automake..."
+echo -n "Running automake... "
 automake -a -c || exit 1
-echo "Done with automake"
+echo "done"
 
-echo "Running autoconf..."
+echo -n "Running autoconf... "
 autoconf || exit 1
-echo "Done with autoconf"
+echo "done"
 
 echo "You must now run configure"
 
