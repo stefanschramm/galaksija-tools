@@ -17,4 +17,4 @@ AC_CHECK_LIB(netpbm, pgm_init, ac_cv_netpbm="true",
 	AC_MSG_WARN([libnetpbm not found. Some programs will not be available.]))
 AM_CONDITIONAL(HAS_NETPBM, test x$ac_cv_netpbm = xtrue)
 
-AC_OUTPUT(Makefile src/Makefile)
+AC_OUTPUT(Makefile src/Makefile include/Makefile examples/Makefile)
