@@ -102,11 +102,13 @@ int mod_write(const char *file)
 
 int mod_interbyte_pause()
 {
+	//printf("pause: %.1lf ms\n", INTERBYTE_PAUSE);
 	return mod_impulse(0.0, INTERBYTE_PAUSE);
 }
 
 int mod_interblock_pause()
 {
+	//printf("pause: %.1lf ms\n", INTERBLOCK_PAUSE);
 	return mod_impulse(0.0, INTERBLOCK_PAUSE);
 }
 
@@ -140,6 +142,8 @@ int mod_block(unsigned char *buff, unsigned int len)
 int mod_byte(unsigned char b)
 {
 	int n;
+
+	//printf("byte: %02x\n", b);
 
 	for(n=0;n<8;n++) {
 		if(b & 0x01) {
