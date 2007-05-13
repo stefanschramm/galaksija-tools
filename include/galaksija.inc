@@ -16,6 +16,13 @@ g_rnd_f:	equ	0x0c8f		; generates a pseudo-random number
 					; end writes it to memory location
 					; pointed by IX
 
+g_printstr_f:	equ	0x0937		; prints a string pointed by DE
+					; to the screen at current
+					; cursor location.
+
+					; string must be terminated with
+					; 0x00 (NUL) or 0x0d (CR)
+
 ; *****************************************************************************
 ; BASIC interpreter
 
