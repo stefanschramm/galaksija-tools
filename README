@@ -23,6 +23,12 @@ microcomputer:
  chargendump - Inspect and dump characters from a Galaksija character
                generator ROM image.
 
+ include/    - Header files for use with a Z80 assembler that contain useful
+               macro definitions for writing assembly programs for
+               Galaksija.
+
+ examples/   - Example assembly programs for Galaksija
+
 
 Supported platforms
 ===================
@@ -43,8 +49,14 @@ The following libraries are needed to build all tools:
 require libraries that have not been found on your system.
 
 
+You will also need a Z80 assembler if you wish to assemble example
+programs for Galaksija. "z80asm" (http://www.nongnu.org/z80asm) works fine.
+
+
 Installation
 ============
+
+To build and install tools:
 
  $ cd galaksija-tools-x.x.x
 
@@ -54,6 +66,14 @@ Installation
  $ make
 
  $ make install                         (as root)
+
+
+To build an example assembly program (after you installed these tools)
+
+ $ cd galaksija-tools-x.x.x
+ $ cd examples
+
+ $ make hello.wav
 
 
 Licence
