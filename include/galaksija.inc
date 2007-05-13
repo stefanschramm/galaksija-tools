@@ -33,11 +33,26 @@ g_y_str:	equ	0x2a80		; BASIC string Y$ (16 bytes)
 
 ; Two-byte values are little-endian.
 
+g_cursor_pos:	equ	0x2a68		; memory address (inside video
+					; memory block) of the current
+					; cursor position (2 bytes)
+
+g_window_len:	equ	0x2a6c		; length (in characters) of a static 
+					; area on the top of the screen that
+					; does not scroll (2 bytes).
+
 g_rnd_seed:	equ	0x2aa7		; seed for the pseudo-random generator
 					; (3 bytes)
 
 g_horiz_pos:	equ	0x2ba8		; horizontal position of display
 					; default 11 (1 byte)
+
+g_video_link:	equ	0x2bac		; each time a character is printed
+					; to the screen a call to this
+					; address is executed with the
+					; character to be printed in A
+					; (default value returns immediately)
+					; (3 bytes)
 
 g_clock_on:	equ	0x2baf		; real-time clock enable (1 byte)
 
