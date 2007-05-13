@@ -1,0 +1,31 @@
+.TH GTP2WAV 1 2007-05-13 "Tomaz Solc" "Galaksija tools User's manual"
+.SH NAME
+gtp2wav \- Convert Galaksija tape files to WAV audio
+.SH SYNOPSIS
+.B gtp2wav
+[
+.I options
+]
+-o out-file.wav
+in-file.gtp
+.SH DESCRIPTION
+.B gtp2wav 
+reads binary data stored in Galaksija tape format (GTP) from in-file.gtp and writes RIFF (WAV) formated out-file.wav file with PCM audio that can be played back through a sound card to load the data to a Galaksija microcomputer or to save it to an analog audio cassette.
+.SH OPTIONS
+.TP
+.B \-r RATE
+Set sampling rate of the output file to
+.B RATE
+samples per second. Default 44100.
+.TP
+.B \-s SIZE
+Set sample size to
+.B SIZE
+bits. Supported values are 8 and 16 bits. Default 16 bits.
+.TP
+.B \-f
+Try to continue even if there are broken GTP block in the input file.
+.SH BUGS
+Turbo blocks (block ID 0x01, blocks saved with QSAVE command on Galaksija Plus) are not supported yet.
+.SH AUTHOR
+Tomaz Solc (tomaz.solc@tablix.org)
