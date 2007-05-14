@@ -1,3 +1,5 @@
+AM_CFLAGS = -Wall -g
+
 bin_PROGRAMS = bin2gtp chargendump
 
 if HAS_SNDFILE
@@ -13,15 +15,17 @@ gtp2wav_SOURCES = 	gtp2wav.c \
 			endian.h \
 			gtp.c \
 			gtp.h \
-			loader.c \
-			loader.h \
 			modulation.c \
-			modulation.h
+			modulation.h \
+			gtp_run.c \
+			gtp_run.h
 
 gtp2wav_LDADD = @SNDFILE_LIBS@
 #gtp2wav_CPPFLAGS = @SNDFILE_CFLAGS@
 
 bin2gtp_SOURCES =	bin2gtp.c \
+			gtp.c \
+			gtp.h \
 			endian.c \
 			endian.h
 

@@ -12,11 +12,13 @@ struct gtp_block *gtp_block_new();
 void gtp_block_free(struct gtp_block *dest);
 
 int gtp_header_read(int fd);
+
 int gtp_block_read(struct gtp_block *dest, int fd);
+int gtp_block_write(struct gtp_block *dest, int fd);
 
-int gtp_block_run(struct gtp_block *dest, int n);
+int gtp_block_name_info(struct gtp_block *dest);
+struct gtp_block *gtp_block_name_new(char *name);
 
-int gtp_block_run_unimplemented(struct gtp_block *dest);
-int gtp_block_run_unknown(struct gtp_block *dest);
-int gtp_block_run_name(struct gtp_block *dest);
-int gtp_block_run_standard(struct gtp_block *dest);
+int gtp_block_standard_info(struct gtp_block *dest);
+struct gtp_block *gtp_block_standard_new(int start, int datalen, 
+					 unsigned char *data);

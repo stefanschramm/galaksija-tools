@@ -1,12 +1,11 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include <unistd.h>
 
 #include "gtp.h"
 #include "endian.h"
-#include "loader.h"
-#include "modulation.h"
 
 struct gtp_block *gtp_block_new()
 {
@@ -25,6 +24,31 @@ void gtp_block_free(struct gtp_block *dest)
 {
 	if(dest->data!=NULL) free(dest->data);
 	free(dest);
+}
+
+/* returns: -1 on error, 0 on success */
+int gtp_block_write(struct gtp_block *dest, int fd)
+{
+	unsigned char buff[5];
+	int r;
+
+	buff[0]=dest->id;
+
+	h2le_int(dest->len, &buff[1]);
+
+	r=write(fd, &buff, 5);
+	if(r!=5) {
+		perror("gtp");
+		return -1;
+	}
+
+	r=write(fd, dest->data, dest->len);
+	if(r!=dest->len) {
+		perror("gtp");
+		return -1;
+	}
+
+	return 0;
 }
 
 /* returns: -1 on error, 0 on success, 1 on EOF */
@@ -77,80 +101,115 @@ int gtp_header_read(int fd)
 	return 0;
 }
 
-int gtp_block_run(struct gtp_block *dest, int n)
-{
-	int r;
-
-	printf("--- block %d (%u bytes) ---\n", n, dest->len);
-
-	switch(dest->id) {
-		case GTP_BLOCK_STANDARD:
-			r=gtp_block_run_standard(dest);
-			break;
-		case GTP_BLOCK_TURBO:
-			r=gtp_block_run_unimplemented(dest);
-			break;
-		case GTP_BLOCK_NAME:
-			r=gtp_block_run_name(dest);
-			break;
-		default:
-			r=gtp_block_run_unknown(dest);
-			break;
-	}
-
-	if(r) {
-		return -1;
-	} else {
-		return 0;
-	}
-}
-
-int gtp_block_run_unimplemented(struct gtp_block *dest)
-{
-	printf("Handling of block ID %02x is not implemented. Sorry.\n",
-								dest->id);
-	return 0;
-}
-
-int gtp_block_run_unknown(struct gtp_block *dest)
-{
-	printf("Block ID %02x is unknown (corrupted file or "
-			"outdated version of gtp2wav).\n", dest->id);
-	return 0;
-}
-
-int gtp_block_run_name(struct gtp_block *dest)
+int gtp_block_name_info(struct gtp_block *dest)
 {
 	if(dest->data[dest->len-1]!=0) {
 		printf("Corrupted name block. Not NULL terminated.\n");
 		return -1;
 	}
-	printf("NAME : %s\n", dest->data);
+	printf("          Name: %s\n", dest->data);
 	return 0;
 }
 
-int gtp_block_run_standard(struct gtp_block *dest)
+struct gtp_block *gtp_block_name_new(char *name)
 {
-	if(dest->data[0]!=0xa5) {
-		printf("Corrupted standard block (wrong magic byte).\n");
-		return -1;
+	struct gtp_block *dest;
+
+	dest=gtp_block_new();
+	if(dest==NULL) {
+		fprintf(stderr, "Can't allocate memory\n");
+		return NULL;
+	};
+
+	dest->id=GTP_BLOCK_NAME;
+	dest->len=strlen(name)+1;
+	dest->data=(unsigned char *) strdup(name);
+
+	return dest;
+}
+
+int gtp_block_standard_info(struct gtp_block *dest)
+{
+	unsigned int blocklen, datalen, start, end;
+	int n;
+	unsigned char checksum;
+	unsigned char realchecksum;
+
+	start=le2h_short(&dest->data[1]);
+	end=le2h_short(&dest->data[3]);
+
+	printf("    Start addr: 0x%04x\n", start);
+	printf("      End addr: 0x%04x\n", end);
+
+	blocklen = end - start;
+	datalen = dest->len - 6;
+
+	if(datalen > blocklen) {
+		printf("%u bytes of junk after checksum\n", 
+							datalen - blocklen);
+		datalen=blocklen;
+	} else if(datalen < blocklen) {
+		printf("missing %u bytes in data block\n", 
+							blocklen - datalen);
 	}
 
-	if(dest->len<6) {
-		printf("Corrupted standard block (too short).\n");
-		return -1;
+	realchecksum = dest->data[datalen + 5];
+
+	checksum=0;
+	for(n=0;n<datalen+5;n++) {
+		checksum=checksum + dest->data[n];
 	}
 
-	if(dest->data[1]==0xff) {
-		printf("STANDARD DATA BLOCK : Galaksija Plus - header\n");
-	} else {
-		printf("STANDARD DATA BLOCK : Galaksija\n");
-		loader_standard(dest);
+	checksum=0xff - checksum;
+
+	if(checksum != realchecksum) {
+		printf("checksum error\n");
 	}
 
-	if(mod_interblock_pause()) return -1;
-	if(mod_sync()) return -1;
-	if(mod_interbyte_pause()) return -1;
-	if(mod_block(dest->data, dest->len)) return -1;
 	return 0;
+}
+
+struct gtp_block *gtp_block_standard_new(int start, int datalen, 
+					 unsigned char *data)
+{
+	unsigned int blocklen, end;
+	int n;
+	struct gtp_block *dest;
+	unsigned char cksum;
+
+	dest=gtp_block_new();
+	if(dest==NULL) {
+		fprintf(stderr, "Can't allocate memory\n");
+		return NULL;
+	};
+
+	blocklen=datalen+6;
+
+	dest->id=GTP_BLOCK_STANDARD;
+	dest->len=blocklen;
+	dest->data=calloc(blocklen, sizeof(*dest->data));
+
+	if(dest->data==NULL) {
+		free(dest);
+		fprintf(stderr, "Can't allocate memory\n");
+		return NULL;
+	}
+
+	end=start+datalen;
+
+	dest->data[0]=0xa5;
+	h2le_short(start, &dest->data[1]);
+	h2le_short(end, &dest->data[3]);
+
+	memcpy(&dest->data[5], data, datalen);
+
+	cksum=0;
+	for(n=0;n<blocklen-1;n++) {
+		cksum+=dest->data[n];
+	}
+	cksum=0xff-cksum;
+
+	dest->data[blocklen-1]=cksum;
+
+	return dest;
 }

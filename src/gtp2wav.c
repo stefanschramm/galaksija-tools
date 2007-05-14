@@ -14,6 +14,7 @@
 #include <sndfile.h>
 
 #include "gtp.h"
+#include "gtp_run.h"
 #include "modulation.h"
 
 char *a_outputfile=NULL;

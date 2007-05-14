@@ -11,14 +11,14 @@
 
 #include <fcntl.h>
 
+#include "gtp.h"
 #include "endian.h"
 
 char *a_outputfile=NULL;
 char *a_name=NULL;
 
-#define LOADER_LEN 	15
-
 const char loader[] = "\001\000A=USR(&2C3A)\015";
+int loader_len=15;
 
 void print_syntax()
 {
@@ -37,14 +37,12 @@ int main(int argc, char **argv)
 {
 	int c;
 
-	int fd,n;
+	int fd,r;
 	struct stat st;
-
-	unsigned char b[4];
+	struct gtp_block *b;
 
 	unsigned char *data;
-	int datalen;
-	unsigned char cksum;
+	int datalen, binlen;
 
         while ((c=getopt(argc, argv, "ho:n:"))!=-1) {
                 switch (c) {
@@ -72,35 +70,43 @@ int main(int argc, char **argv)
 		a_name=strdup(argv[optind]);
 	}
 
-	stat(argv[optind], &st);
+	// can't use strlen, because there's a NUL char in it
+	// loader_len=strlen(loader);
 
-	datalen=5+4+st.st_size+LOADER_LEN;
+	if(stat(argv[optind], &st)) {
+		perror("bin2gtp");
+		return 1;
+	}
+	binlen=st.st_size;
+
+	datalen=4+binlen+loader_len;
 	data=malloc(datalen);
+	if(data==NULL) {
+		fprintf(stderr, "Can't allocate memory\n");
+		return 1;
+	}
 
-	data[0]=0xa5;			/* Magic byte */
-	h2le_short(0x2c36, &data[1]);	/* Start addr */
-	h2le_short(0x2c36+4+st.st_size+LOADER_LEN, &data[3]);
-					/* End addr */
-
-	h2le_short(0x2c3a+st.st_size, &data[5]);
-	h2le_short(0x2c3a+st.st_size+LOADER_LEN, &data[7]);
+	/* basic start addr */
+	h2le_short(0x2c3a+binlen, &data[0]);	
+	/* basic end addr */
+	h2le_short(0x2c3a+binlen+loader_len, &data[2]);
 
 	fd=open(argv[optind], O_RDONLY);
 	if(fd<0) {
 		perror("bin2gtp");
 		return 1;
 	}
-	read(fd, &data[9], st.st_size); /* Payload */
+	/* binary file */
+	r=read(fd, &data[4], binlen);
+	if(r!=binlen) {
+		fprintf(stderr, "Expected %d bytes in %s, read %d bytes\n",
+			binlen, argv[optind], r);
+		return 1;
+	}
 	close(fd);
 
-	memcpy(&data[9+st.st_size], loader, LOADER_LEN); 
-					/* Loader */
-
-	cksum=0;
-	for(n=0;n<datalen;n++) {
-		cksum+=data[n];
-	}
-	cksum=0xff-cksum;
+	/* basic loader */
+	memcpy(&data[4+binlen], loader, loader_len); 
 
 	fd=creat(a_outputfile, 0644);
 	if(fd<0) {
@@ -112,24 +118,15 @@ int main(int argc, char **argv)
 
 	/* *** Name block *** */
 
-	b[0]=0x10; 
-	write(fd, b, 1);			/* ID */
-
-	h2le_int(strlen(a_name)+1, b);
-	write(fd, b, 4);			/* Length */
-
-	write(fd, a_name, strlen(a_name)+1);	/* Content */
+	b=gtp_block_name_new(argv[optind]);
+	gtp_block_write(b, fd);
+	gtp_block_free(b);
 
 	/* *** Data block *** */
 
-	b[0]=0x00;
-	write(fd, b, 1);			/* ID */
-
-	h2le_int(datalen+1, b);
-	write(fd, b, 4);			/* Length */
-
-	write(fd, data, datalen);		/* Data */
-	write(fd, &cksum, 1);			/* Checksum */
+	b=gtp_block_standard_new(0x2c36, datalen, data);
+	gtp_block_write(b, fd);
+	gtp_block_free(b);
 
 	close(fd);
 
