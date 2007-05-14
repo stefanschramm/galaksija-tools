@@ -23,6 +23,14 @@ g_printstr_f:	equ	0x0937		; prints a string pointed by DE
 					; string must be terminated with
 					; 0x00 (NUL) or 0x0d (CR)
 
+g_putchr_rst_f:	equ	0x0020		; prints a character in A to the 
+					; screen at current cursor location.
+
+					; special characters recognized:
+					;   0x0d (CR) start a new line
+					;   0x0c (FF) clears screen
+					;   0x1d (GS) backspace
+
 ; *****************************************************************************
 ; BASIC interpreter
 
