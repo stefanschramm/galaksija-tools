@@ -1,0 +1,37 @@
+.TH CHARGENDUMP 1 2007-05-29 "Tomaz Solc" "Galaksija tools User's manual"
+.SH NAME
+chargendump \- Dump data from Galaksija character generator ROM
+.SH SYNOPSIS
+.B chargendump
+[
+.I options
+] -a NUM | -n NUM | -p rom-image.bin
+.SH DESCRIPTION
+.B chargendump
+reads a Galaksija character generator ROM image and dumps character data from it in one of several formats. It can be used to verify the integrity of the ROM image or to make an image of the Galaksija character set.
+.SH OPTIONS
+.TP
+.B \-n INDEX
+Print character with the index
+.B INDEX 
+to standard output in ASCII art.
+.B INDEX
+must be between 0 and 127.
+.TP
+.B \-a NUM
+Print character with ASCII code 
+.B NUM 
+to standard output in ASCII art. This is identical to the previous option except that it applies the character code translation that is defined by the hardwired connections of the character ROM on Galaksija's motherboard.
+.B NUM
+must be between 0 and 255.
+.TP
+.B \-p
+Print all characters in the ROM to standard output as an PBM bitmap.
+.TP
+.B \-i
+Simulate the redesigned Galaksija instead of the original. The difference is in the bit order of the shift register connections. Characters are mirrored. 
+.SH AUTHOR
+Tomaz Solc (tomaz.solc@tablix.org)
+.SH SEE ALSO
+.B pbm
+(5)

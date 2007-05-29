@@ -1,0 +1,25 @@
+.TH PGM2SCR 1 2007-05-29 "Tomaz Solc" "Galaksija tools User's manual"
+.SH NAME
+pgm2scr \- Convert a PGM graymap to Galaksija framebuffer
+.SH SYNOPSIS
+.B pgm2scr
+[
+.I options
+]
+in-file.pgm
+.SH DESCRIPTION
+.B pgm2scr
+reads a portable graymap (PGM) file in-file.pgm, converts it to a Galaksija framebuffer format and prints the data on the standard output.
+.P
+Each pixel in the graymap is converted into one segment of Galaksija's pseudographics character set. If the value of a pixel is more than 0, the pixel is considered as white. Only a full pseudographics character can be printed, so the image width and height must be multiples of 2 and 3 respectively
+.P
+To produce an image that is the same size as Galaksija's framebuffer (512 bytes) the image must have dimensions of 64x48 pixels. pgm2scr will also produce images that are larger or smaller than this, but in that case some code will be required to properly display the image on screen.
+.SH OPTIONS
+.TP
+.B \-a
+Prints Z80 assembler directives for embedding the framebuffer data into an assembly program. The default is to output raw binary data.
+.SH AUTHOR
+Tomaz Solc (tomaz.solc@tablix.org)
+.SH SEE ALSO
+.B pgm
+(5)

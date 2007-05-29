@@ -1,0 +1,25 @@
+.TH BIN2GTP 1 2007-05-29 "Tomaz Solc" "Galaksija tools User's manual"
+.SH NAME
+bin2gtp \- Encapsulate Z80 machine code into Galaksija Tape Format
+.SH SYNOPSIS
+.B bin2gtp
+[
+.I options
+]
+-o out-file.gtp
+in-file.bin
+.SH DESCRIPTION
+.B bin2gtp
+reads a Z80 machine code program (or arbitrary binary data) from in-file.gtp and creates Galaksija Tape Format file out-file.gtp with an appropriate header, checksum and a short BASIC loader program. 
+.P
+When loading the out-file.gtp into Galaksija, the binary code will be placed at the start of the user memory area (0x2c3a) and can be called with a Galaksija BASIC command "A=USR(&2C3A)" (this is also what the BASIC loader does). BASIC program memory area will be moved to the first free address after the binary code.
+.SH OPTIONS
+.TP
+.B \-n NAME
+Set name of the GTP data block to
+.B NAME
+ . Default setting is the name of the binary file.
+.SH AUTHOR
+Tomaz Solc (tomaz.solc@tablix.org)
+.SH SEE ALSO
+Tomaz Kac: Format of the Galaksija Tape files
