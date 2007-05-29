@@ -45,15 +45,27 @@ g_cursor_pos:	equ	0x2a68		; memory address (inside video
 					; memory block) of the current
 					; cursor position (2 bytes)
 
+g_ram_end:	equ	0x2a6a		; last address in RAM + 1
+					; detected at boot (2 bytes)
+
 g_window_len:	equ	0x2a6c		; length (in characters) of a static 
 					; area on the top of the screen that
 					; does not scroll (2 bytes).
+
+g_key_diff:	equ	0x2aa5		; Codes of keys that were last seen
+					; pressed are stored in these two
+					; bytes. (2 bytes)
 
 g_rnd_seed:	equ	0x2aa7		; seed for the pseudo-random generator
 					; (3 bytes)
 
 g_horiz_pos:	equ	0x2ba8		; horizontal position of display
 					; default 11 (1 byte)
+
+g_basic_link:	equ	0x2ba9		; a call to this address is executed
+					; when recognizing BASIC commands.
+					; (default value returns immediately)
+					; (3 bytes)
 
 g_video_link:	equ	0x2bac		; each time a character is printed
 					; to the screen a call to this
@@ -71,6 +83,8 @@ g_clock_on:	equ	0x2baf		; real-time clock enable (1 byte)
 g_scroll_cnt:	equ	0x2bb0		; soft scroll counter (1 byte)
 
 g_scroll_flag:	equ	0x2bb1		; soft scroll flag (1 byte)
+
+g_last_key:	equ	0x2bb4		; code of the last key pressed (1 byte)
 
 g_basic_start:	equ	0x2c36		; address of the first byte of the
 					; BASIC program (2 bytes)
