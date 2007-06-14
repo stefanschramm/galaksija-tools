@@ -76,7 +76,7 @@ To build an example assembly program (after you installed these tools)
  $ make hello.wav
 
 
-Licence
+License
 =======
 
 Galaksija tools, a collection of tools for the Galaksija microcomputer
