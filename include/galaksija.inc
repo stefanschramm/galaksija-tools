@@ -52,6 +52,9 @@ g_window_len:	equ	0x2a6c		; length (in characters) of a static
 					; area on the top of the screen that
 					; does not scroll (2 bytes).
 
+g_basic_line:	equ	0x2a9f		; address of the current BASIC line.
+					; (2 bytes)
+
 g_key_diff:	equ	0x2aa5		; Codes of keys that were last seen
 					; pressed are stored in these two
 					; bytes. (2 bytes)
