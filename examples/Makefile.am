@@ -1,4 +1,5 @@
-EXTRA_DIST = 	hello.asm
+EXTRA_DIST = 	hello.asm \
+		fire.asm
 
 %.bin: %.asm
 	z80asm -I../include -o $@ $<
