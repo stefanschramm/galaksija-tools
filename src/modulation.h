@@ -1,3 +1,4 @@
+/* All numbers in miliseconds */
 #define PULSE_WIDTH		0.3
 
 #define PERIOD_BASE		3.0
