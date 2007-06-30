@@ -7,8 +7,6 @@ g_user_mem:	equ	0x2c3a		; start of the user memory area
 g_video_mem:	equ	0x2800		; start of the video memory area
 					; (length 512 bytes)
 
-g_top_mem:	equ	0x3fff		; last address in RAM
-
 ; *****************************************************************************
 ; ROM functions
 
@@ -45,7 +43,7 @@ g_cursor_pos:	equ	0x2a68		; memory address (inside video
 					; memory block) of the current
 					; cursor position (2 bytes)
 
-g_ram_end:	equ	0x2a6a		; last address in RAM + 1
+g_ram_top:	equ	0x2a6a		; last address in RAM + 1
 					; detected at boot (2 bytes)
 
 g_window_len:	equ	0x2a6c		; length (in characters) of a static 
@@ -60,7 +58,7 @@ g_key_diff:	equ	0x2aa5		; Codes of keys that were last seen
 					; bytes. (2 bytes)
 
 g_rnd_seed:	equ	0x2aa7		; seed for the pseudo-random generator
-					; (3 bytes)
+					; (3 bytes) FIXME: 5 bytes maybe?
 
 g_horiz_pos:	equ	0x2ba8		; horizontal position of display
 					; default 11 (1 byte)
