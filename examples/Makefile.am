@@ -1,7 +1,10 @@
 EXTRA_DIST = 	hello.asm \
 		fire.asm \
 		particle.asm \
-		stars.asm
+		stars.asm \
+		demon.asm \
+		demon-scripts.inc \
+		demon-frames.inc
 
 %.bin: %.asm
 	z80asm -I../include -o $@ $<
