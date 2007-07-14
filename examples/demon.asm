@@ -1,7 +1,7 @@
 ; The old demon can learn new tricks! You don't have a fancy editor available
 ; like on TRS-80, but you can write your dance routine in a BASIC line i
 ; (with number >= 10) using Galaksija's command line and the demon will 
-' perform it when you run the program.
+; perform it when you run the program.
 
 include "galaksija.inc"
 
