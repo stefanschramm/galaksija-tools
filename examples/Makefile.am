@@ -21,3 +21,5 @@ EXTRA_DIST = 	hello.asm \
 
 %.hex: %.bin
 	hexdump -C $< > $@
+
+demon.bin: demon.asm demon-scripts.inc demon-frames.inc
