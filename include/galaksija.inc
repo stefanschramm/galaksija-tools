@@ -21,6 +21,14 @@ g_printstr_f:	equ	0x0937		; prints a string pointed by DE
 					; string must be terminated with
 					; 0x00 (NUL) or 0x0d (CR)
 
+g_find_line:	equ	0x07f2		; finds a BASIC line with number 
+					; equal or greater than HL.
+
+					; Pointer to the line is returned in 
+					; DE. If Cf is set, line was not found.
+					; If Zf is set, line number is equal
+					; to HL.
+
 g_putchr_rst_f:	equ	0x0020		; prints a character in A to the 
 					; screen at current cursor location.
 
