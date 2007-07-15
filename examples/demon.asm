@@ -14,7 +14,7 @@ beat:		equ 5
 cursor_start: 	equ g_video_mem+3*32+8-32
 
 title:	
-	db "  D A N C I N G      D E M O N  "
+	db "  D A N C I N G      D E M O N"
 
 dance:
 ;	dm "LLLDEDECCCCBKKBKKDEDENOLMLMDENOLMLMDEFGFGCCCCBKKBKKDEDERSSRRSSRSRRSSRRSDECCMLMLM\r"
@@ -32,12 +32,13 @@ cursor:
 clrscr:
 	ld hl,g_video_mem
 	ld b,0
+	ld a,0xc0
 clrscr_loop1:
-	ld (hl),0xc0
+	ld (hl),a
 	inc hl
 	djnz clrscr_loop1
 clrscr_loop2:
-	ld (hl),0xc0
+	ld (hl),a
 	inc hl
 	djnz clrscr_loop2
 	ret
@@ -61,7 +62,7 @@ floor_loop:
 	inc hl
 
 	ld de,title
-	ld bc,32
+	ld bc,30
 
 	ex de,hl
 	ldir
