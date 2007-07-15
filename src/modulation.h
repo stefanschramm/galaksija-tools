@@ -1,5 +1,5 @@
 /* All numbers in miliseconds */
-#define PULSE_WIDTH		0.3
+#define PULSE_WIDTH		0.6
 
 #define PERIOD_BASE		3.0
 #define PERIOD_1		(PERIOD_BASE/2)
