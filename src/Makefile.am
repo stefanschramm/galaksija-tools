@@ -27,7 +27,9 @@ bin2gtp_SOURCES =	bin2gtp.c \
 			gtp.c \
 			gtp.h \
 			endian.c \
-			endian.h
+			endian.h \
+			basic.c \
+			basic.h
 
 chargendump_SOURCES =	chargendump.c
 
