@@ -112,7 +112,8 @@ blit_botclear:
 ; =====
 click:
 	push hl
-	ld hl,0207fh
+;	ld hl,0207fh
+	ld hl,02038h
 
 	ld a,0ffh
 	ld (hl),a
