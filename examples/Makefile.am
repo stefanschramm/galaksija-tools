@@ -4,7 +4,8 @@ EXTRA_DIST = 	hello.asm \
 		stars.asm \
 		demon.asm \
 		demon-scripts.inc \
-		demon-frames.inc
+		demon-frames.inc \
+		chariots.asm
 
 %.bin: %.asm
 	z80asm -I../include -o $@ $<
