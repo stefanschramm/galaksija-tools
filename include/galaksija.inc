@@ -1,6 +1,16 @@
 ; *****************************************************************************
 ; Memory areas
 
+g_roma_base:	equ	0x0000		; start of the ROM A area
+					; (length 4096 bytes)
+
+g_romb_base:	equ	0x1000		; start of the ROM B area
+					; (length 4096 bytes)
+
+g_kbd_base:	equ	0x2000		; keyboard base address (56 bytes)
+
+g_latch_base:	equ	0x2038		; latch base address (1 byte)
+
 g_user_mem:	equ	0x2c3a		; start of the user memory area
 					; usually BASIC program starts here
 
@@ -20,6 +30,11 @@ g_printstr_f:	equ	0x0937		; prints a string pointed by DE
 
 					; string must be terminated with
 					; 0x00 (NUL) or 0x0d (CR)
+
+g_print_word_f:	equ	0x08ed		; prints a 16-bit number pointed
+					; by DE to the screen at the current
+					; cursor location.
+			
 
 g_find_line:	equ	0x07f2		; finds a BASIC line with number 
 					; equal or greater than HL.
