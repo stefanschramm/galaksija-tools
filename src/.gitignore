@@ -1,7 +1,6 @@
 bin2gtp
 gtp2wav
 pgm2scr
-Makefile.in
-Makefile
 .deps
 chargendump
+*.o
