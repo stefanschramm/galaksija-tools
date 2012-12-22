@@ -13,6 +13,8 @@
 
 #include <pgm.h>
 
+#include "config.h"
+
 int a_asm=0;
 
 int f_height, f_width;
@@ -136,8 +138,7 @@ int main(int argc, char **argv)
 	}
 	
 	if(a_asm) {
-		printf("; Made with pgm2scr\n");
-		printf("; $Id: pgm2scr.c,v 1.3 2007-04-30 17:56:39 avian Exp $\n");
+		printf("; Made with pgm2scr " VERSION "\n");
 		printf("; %s (%d x %d pixels, %d x %d chars)\n", argv[optind], 
 							f_width, f_height,
 							f_width/2, f_height/3);
