@@ -6,7 +6,10 @@ EXTRA_DIST = 	hello.asm \
 		demon-scripts.inc \
 		demon-frames.inc \
 		chariots.asm \
-		hardware.asm
+		hardware.asm \
+		29c3.asm \
+		29c3-banner.pgm \
+		29c3-sin.py
 
 %.bin: %.asm
 	z80asm -I../include -o $@ $<
@@ -25,3 +28,11 @@ EXTRA_DIST = 	hello.asm \
 	hexdump -C $< > $@
 
 demon.bin: demon.asm demon-scripts.inc demon-frames.inc
+
+29c3.bin: 29c3-banner.inc 29c3-sin.inc 29c3.asm
+
+29c3-banner.inc: 29c3-banner.pgm
+	pgm2scr -a $< > $@
+
+29c3-sin.inc: 29c3-sin.py
+	python $< > $@
