@@ -5,7 +5,7 @@
 #include <unistd.h>
 
 #include "gtp.h"
-#include "endian.h"
+#include "endian_.h"
 
 struct gtp_block *gtp_block_new()
 {

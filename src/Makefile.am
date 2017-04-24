@@ -11,8 +11,8 @@ bin_PROGRAMS += pgm2scr
 endif
 
 gtp2wav_SOURCES = 	gtp2wav.c \
-			endian.c \
-			endian.h \
+			endian_.c \
+			endian_.h \
 			gtp.c \
 			gtp.h \
 			modulation.c \
@@ -26,8 +26,8 @@ gtp2wav_LDADD = @SNDFILE_LIBS@
 bin2gtp_SOURCES =	bin2gtp.c \
 			gtp.c \
 			gtp.h \
-			endian.c \
-			endian.h \
+			endian_.c \
+			endian_.h \
 			basic.c \
 			basic.h
 

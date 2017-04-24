@@ -4,7 +4,7 @@
 #include <ctype.h>
 #include <errno.h>
 
-#include "endian.h"
+#include "endian_.h"
 #include "basic.h"
 
 static int basic_tokenize(char *line, int *number, char **content) 

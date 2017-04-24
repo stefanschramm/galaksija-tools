@@ -12,7 +12,7 @@
 #include <fcntl.h>
 
 #include "gtp.h"
-#include "endian.h"
+#include "endian_.h"
 #include "basic.h"
 
 char *a_outputfile=NULL;
